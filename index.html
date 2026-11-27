@@ -122,7 +122,7 @@
       font-family: "Great Vibes", cursive;
       font-size: clamp(4rem, 8vw, 6.6rem);
       color: var(--burgundy);
-      margin-bottom: 16px;
+      margin-bottom: 8px;
       line-height: 1;
     }
 
@@ -130,24 +130,154 @@
       font-family:"Cormorant Garamond",serif;
       font-size:clamp(2rem,3.6vw,3.1rem);
       color:var(--burgundy);
-      margin-bottom:18px;
+      margin-bottom:8px;
     }
 
     .names span {
       margin: 0 10px;
     }
 
-    .countdown {
-      font-size:1.05rem;
-      color:#8a7f76;
-      margin-bottom:26px
-    
-    }
+    /* ==================================
+   ROMANTICKÝ SVATEBNÍ ODPOČET
+================================== */
 
-    .countdown strong {
-      font-size:clamp(2rem,4vw,3rem);
-      color:var(--burgundy)
-    }
+.countdown {
+  max-width: 550px;
+  margin: 10px auto 18px;
+  text-align: center;
+  color: var(--text);
+}
+
+/* Oddělovací čára se srdíčkem */
+
+.countdown-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 300px;
+  margin: 0 auto 8px;
+  color: var(--burgundy);
+}
+
+.countdown-divider::before,
+.countdown-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-border);
+}
+
+.countdown-divider span {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+/* Doprovodné texty */
+
+.countdown .countdown-intro,
+.countdown .countdown-outro {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.5;
+  margin: 4px 0;
+}
+
+/* Časové údaje */
+
+.countdown-values {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 18px;
+  margin: 5px auto;
+}
+
+.countdown-unit {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.countdown-unit strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.6rem, 4.5vw, 3.5rem);
+  font-weight: 600;
+  color: var(--burgundy);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  line-height: 1.1;
+}
+
+.countdown-unit span {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+/* Spodní oddělovací čára */
+
+.countdown-bottom-line {
+  width: 100%;
+  max-width: 300px;
+  height: 1px;
+  background: var(--gold-border);
+  margin: 12px auto 0;
+}
+
+/* Text v den svatby */
+
+.countdown .countdown-finished {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--burgundy);
+  margin: 15px 0;
+}
+
+/* ==================================
+   ODPOČET – MOBILNÍ VERZE
+================================== */
+
+@media (max-width: 768px) {
+
+  .countdown {
+    margin: 10px auto 18px;
+  }
+
+  .countdown-divider,
+  .countdown-bottom-line {
+    max-width: 220px;
+  }
+
+  .countdown-values {
+    gap: clamp(6px, 3vw, 15px);
+  }
+
+  .countdown-unit {
+    gap: 3px;
+  }
+
+  .countdown-unit strong {
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+  }
+
+  .countdown-unit span {
+    font-size: clamp(0.65rem, 2.5vw, 0.8rem);
+  }
+
+  .countdown .countdown-intro,
+  .countdown .countdown-outro {
+    font-size: 0.85rem;
+  }
+
+  .countdown .countdown-finished {
+    font-size: 1.6rem;
+  }
+
+}
 
     .when-where {
       font-size: 1.05rem;
@@ -200,51 +330,289 @@
     transform 1.2s ease;
 }
 
-    .venue-image {
+   
+.venue-image {
   width: 100%;
-  max-width: 700px;
+  max-width: 760px;
+  height: auto;
   display: block;
-  margin: 30px auto 0;
+  margin: 20px auto 25px;
   border-radius: 4px;
-  border: 8px solid white;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  border: none;
+  box-shadow: 0 8px 25px rgba(70, 35, 40, 0.08);
   opacity: 0;
   transform: scale(0.95);
-  transition: all 1.2s ease;
-  will-change: transform, opacity;  
+  transition: opacity 1.2s ease,
+              transform 1.2s ease;
 }
+
 
   .venue-image.visible {
 opacity: 1;
 transform: scale(1);
 }
+/* ==================================
+   SVATEBNÍ KRIZOVÝ ŠTÁB
+================================== */
 
-.contacts-grid{
-  display:grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap:30px;
-  margin-top:40px;
+.contacts-intro {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
 }
 
-.contact-card{
-  text-align:center;
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 950px;
+  margin: 40px auto;
+  align-items: stretch;
 }
 
-.contact-card h3{
-  color:#8b2031;
-  font-size:1.5rem;
-  margin-bottom:15px;
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.contact-card p{
-  line-height:1.8;
+/* Ikony kontaktů */
+
+.contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: rgba(139, 32, 49, 0.07);
+  color: var(--burgundy);
 }
 
-@media (max-width: 768px){
+.contact-icon svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.4;
+}
 
-  .contacts-grid{
+/* Texty kontaktů */
+
+.contact-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 0 0 5px;
+}
+
+.contact-card .contact-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  color: var(--text);
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.contact-card .contact-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.contact-card .contact-description {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin: 0 0 20px;
+  flex-grow: 1;
+}
+
+/* Telefonní čísla */
+
+.contact-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-bottom: 4px;
+  color: var(--burgundy);
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--gold-border);
+  transition: color 0.3s ease;
+}
+
+.contact-phone svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.5;
+}
+
+.contact-phone:hover {
+  color: #bd7580;
+}
+
+/* Speciální režim v den D */
+
+.contacts-wedding-day {
+  max-width: 750px;
+  margin: 45px auto 0;
+  text-align: center;
+}
+
+/* Oddělovací čára se srdíčkem */
+
+.contacts-heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 auto 25px;
+  max-width: 320px;
+  color: var(--burgundy);
+}
+
+.contacts-heart-divider::before,
+.contacts-heart-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-border);
+}
+
+.contacts-heart-divider span {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.contacts-wedding-day h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 0 0 15px;
+}
+
+.contacts-wedding-day p {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  margin: 10px 0 15px;
+}
+
+/* Stanoviště nevěsty a ženicha */
+
+.wedding-stations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 420px;
+  margin: 30px auto;
+}
+
+.wedding-station {
+  text-align: center;
+}
+
+.wedding-station svg {
+  width: 36px;
+  height: 36px;
+  color: var(--burgundy);
+  stroke-width: 1.3;
+  margin-bottom: 8px;
+}
+
+.wedding-station h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 0;
+}
+
+.wedding-station p {
+  margin: 5px 0 0;
+}
+
+.contacts-wedding-day .contacts-thanks {
+  color: var(--burgundy);
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* ==================================
+   KONTAKTY – MOBILNÍ VERZE
+================================== */
+
+@media (max-width: 768px) {
+
+  .contacts-grid {
     grid-template-columns: 1fr;
-    gap:10px;
+    gap: 30px;
+    margin: 25px auto;
+  }
+
+  .contact-card {
+    max-width: 340px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .contact-card:not(:last-child) {
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--gold-border);
+  }
+
+  .contact-icon {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 10px;
+  }
+
+  .contact-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .contact-card h3 {
+    font-size: 1.6rem;
+  }
+
+  .contact-card .contact-name {
+    font-size: 1.25rem;
+  }
+
+  .contact-card .contact-description {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+
+  .contacts-wedding-day {
+    margin-top: 30px;
+  }
+
+  .contacts-wedding-day h3 {
+    font-size: 1.7rem;
+  }
+
+  .wedding-stations {
+    gap: 15px;
+    margin: 25px auto;
+  }
+
+  .wedding-station svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .wedding-station h4 {
+    font-size: 1.35rem;
   }
 
 }
@@ -671,24 +1039,48 @@ html {
 body.wedding-unlocked #intro {
   animation: introFade 4.5s ease forwards;
 }
-/* Květiny v rozích */
 
 
+/* Květiny v rozích – PC */
 
-/* Květiny na počítači */
 .intro-flowers {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  overflow: hidden;
 
-  background-image: url("kvetina-roh-pc.png");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  animation: flowersAppear 2s ease both;
+  animation: none;
+  transform: none;
+  opacity: 1;
 }
+
+/* Levý horní roh */
+
+.intro-flower-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: clamp(180px, 28vw, 450px);
+  height: auto;
+
+  display: block;
+}
+
+/* Pravý dolní roh */
+
+.intro-flower-bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+
+  width: clamp(180px, 28vw, 450px);
+  height: auto;
+
+  display: block;
+}
+
 
 
 
@@ -780,10 +1172,10 @@ body.wedding-unlocked #intro {
 }
 
 .intro-amp {
-  font-size: 0.55em;
-  vertical-align: 0.12em;
-  margin: 0 -0.08em;
-  opacity: 0.85;
+  font-size: 1em;
+  vertical-align: baseline;
+  margin: 0 0.05em;
+  opacity: 1;
 }
 
 /* Linky se srdíčkem */
@@ -842,30 +1234,6 @@ body.wedding-unlocked #intro {
   100% {
     opacity: 1;
     transform: scale(1.15);
-  }
-}
-
-@keyframes flowersAppear {
-  from {
-    opacity: 0;
-    transform: translate(-25px, -25px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate(0, 0);
-  }
-}
-
-@keyframes flowersAppearBottom {
-  from {
-    opacity: 0;
-    transform: rotate(180deg) translate(-25px, -25px);
-  }
-
-  to {
-    opacity: 1;
-    transform: rotate(180deg);
   }
 }
 
@@ -933,12 +1301,6 @@ body.wedding-unlocked #intro {
   object-fit: contain;
 }
 
-/* Menší & mezi jmény */
-#intro .intro-amp {
-  font-size: 0.45em;
-  vertical-align: 0.12em;
-  margin: 0 -0.08em;
-}
 
 /* Mobil – obsah sekcí musí být vždy viditelný */
 @media (max-width: 768px) {
@@ -976,12 +1338,18 @@ body.wedding-unlocked #intro {
   }
 
 
-/* Mobil – vlastní květinová dekorace */
-#intro .intro-flowers {
-  background-image: url("kvetina-roh-mobil.png");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
+/* Mobil – květiny v rozích */
+
+#intro .intro-flower-top {
+  width: min(40vw, 190px);
+  top: 0;
+  left: 0;
+}
+
+#intro .intro-flower-bottom {
+  width: min(40vw, 190px);
+  bottom: 0;
+  right: 0;
 }
 
 
@@ -1141,6 +1509,1424 @@ body.wedding-unlocked #intro {
   }
 
 }
+
+
+/* ==================================
+   ČASTO KLADENÉ OTÁZKY – FAQ
+================================== */
+
+.faq-intro {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 auto 30px;
+}
+
+/* Celková šířka sekce */
+
+.faq-list {
+  max-width: 780px;
+  margin: 30px auto 0;
+  text-align: left;
+  border-top: 1px solid rgba(139, 32, 49, 0.2);
+}
+
+/* Jednotlivé otázky */
+
+.faq-item {
+  border-bottom: 1px solid rgba(139, 32, 49, 0.2);
+  transition: background-color 0.3s ease;
+}
+
+/* Nadpis otázky */
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 18px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--burgundy);
+
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.3s ease;
+}
+
+/* Odstranění výchozí šipky prohlížeče */
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::marker {
+  content: "";
+}
+
+/* Znaménko plus */
+
+.faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--burgundy);
+}
+
+/* Znaménko minus po otevření */
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+/* Zvýraznění otevřené otázky */
+
+.faq-item[open] {
+  background-color: rgba(139, 32, 49, 0.035);
+}
+
+/* Zvýraznění při najetí myší */
+
+@media (hover: hover) {
+  .faq-item summary:hover {
+    background-color: rgba(139, 32, 49, 0.045);
+  }
+}
+
+/* Ovládání pomocí klávesnice */
+
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: -2px;
+}
+
+/* Odpověď */
+
+.faq-answer {
+  padding: 0 18px 22px;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.faq-answer p {
+  margin: 0 0 12px;
+  line-height: 1.8;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer .map-link {
+  margin-top: 5px;
+}
+
+/* ==================================
+   FAQ – MOBILNÍ ZOBRAZENÍ
+================================== */
+
+@media (max-width: 768px) {
+
+  .faq-list {
+    margin-top: 20px;
+  }
+
+  .faq-intro {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+  }
+
+  .faq-item summary {
+    font-size: 1.2rem;
+    padding: 16px 10px;
+    gap: 12px;
+  }
+
+  .faq-item summary::after {
+    font-size: 1.4rem;
+  }
+
+  .faq-answer {
+    font-size: 0.85rem;
+    padding: 0 10px 18px;
+  }
+
+}
+
+/* ==================================
+   DRESS CODE – AKVARELOVÁ PALETA
+================================== */
+
+.dresscode-image-link {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto 0;
+  cursor: zoom-in;
+}
+
+.dresscode-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+  border-radius: 3px;
+  box-shadow: none;
+  transition: transform 0.4s ease;
+}
+
+/* Jemné zvětšení při najetí myší */
+
+@media (hover: hover) {
+
+  .dresscode-image-link:hover .dresscode-image {
+    transform: scale(1.015);
+  }
+
+}
+
+/* Nápověda pod obrázkem */
+
+.dresscode-zoom-hint {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--muted);
+  margin: 10px 0 25px;
+}
+
+/* Doprovodné texty */
+
+.dresscode-description {
+  max-width: 750px;
+  margin: 25px auto 15px;
+}
+
+.dresscode-note {
+  max-width: 750px;
+  margin: 15px auto;
+  color: var(--burgundy);
+}
+
+/* ==================================
+   DRESS CODE – MOBILNÍ VERZE
+================================== */
+
+@media (max-width: 768px) {
+
+  .dresscode-image-link {
+    margin-top: 20px;
+  }
+
+  .dresscode-zoom-hint {
+    font-size: 0.7rem;
+    margin: 8px 0 20px;
+  }
+
+  .dresscode-description,
+  .dresscode-note {
+    font-size: 0.9rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dresscode-image {
+    transition: none;
+  }
+
+  .dresscode-image-link:hover .dresscode-image {
+    transform: none;
+  }
+
+}
+/* ==================================
+   PATIČKA SVATEBNÍHO WEBU
+================================== */
+
+.wedding-footer {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 20px 30px;
+  background: var(--bg);
+  text-align: center;
+  color: var(--text);
+}
+
+/* Oddělovací čára se srdíčkem */
+
+.footer-heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 350px;
+  margin: 0 auto 35px;
+  color: var(--burgundy);
+}
+
+.footer-heart-divider::before,
+.footer-heart-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-border);
+}
+
+.footer-heart-divider span {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Monogram */
+
+.footer-monogram {
+  display: block;
+  width: 160px;
+  max-width: 45%;
+  height: auto;
+  margin: 0 auto 15px;
+}
+
+/* Jména */
+
+.footer-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--burgundy);
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+/* Datum a místo */
+
+.wedding-footer .footer-date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  margin: 0 0 30px;
+  line-height: 1.8;
+}
+
+/* Závěrečný text */
+
+.wedding-footer .footer-message {
+  max-width: 550px;
+  margin: 0 auto 10px;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.wedding-footer .footer-invitation {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--burgundy);
+  line-height: 1.4;
+}
+
+/* Podpis webu */
+
+.wedding-footer .footer-credit {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0 auto 10px;
+  line-height: 1.8;
+}
+
+.footer-heart {
+  color: var(--burgundy);
+  font-size: 1.4rem;
+}
+
+/* ==================================
+   PATIČKA – MOBILNÍ VERZE
+================================== */
+
+@media (max-width: 768px) {
+
+  .wedding-footer {
+  padding: 10px 20px 25px;
+}
+
+  .footer-heart-divider {
+    max-width: 240px;
+    margin-bottom: 25px;
+  }
+
+  .footer-monogram {
+  width: 100px;
+  margin-bottom: 10px;
+}
+
+  .footer-names {
+    font-size: 2.5rem;
+  }
+
+  .wedding-footer .footer-date {
+    font-size: 0.75rem;
+    margin-bottom: 25px;
+  }
+
+  .wedding-footer .footer-message {
+    font-size: 0.85rem;
+  }
+
+  .wedding-footer .footer-invitation {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+  }
+
+  .wedding-footer .footer-credit {
+    font-size: 0.7rem;
+  }
+
+}
+
+/* =========================================
+   POTVRZENÍ ÚČASTI – RSVP
+   ========================================= */
+
+#Dotazník {
+  text-align: center;
+}
+
+/* Úvodní ikona */
+
+.rsvp-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: rgba(139, 32, 49, 0.07);
+  color: var(--burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rsvp-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.4;
+}
+
+/* Hlavní romantický nadpis */
+
+.rsvp-headline {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--burgundy);
+  margin: 15px 0 20px;
+}
+
+.rsvp-intro {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+#Dotazník .rsvp-intro p {
+  margin: 8px 0 12px;
+}
+
+/* Oddělovač se srdíčkem */
+
+.rsvp-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 240px;
+  max-width: 80%;
+  margin: 26px auto;
+  color: var(--burgundy);
+}
+
+.rsvp-divider span:not(.rsvp-heart) {
+  flex: 1;
+  height: 1px;
+  background: var(--gold-border);
+}
+
+.rsvp-heart {
+  font-size: 25px;
+  line-height: 1;
+}
+
+/* Termín potvrzení účasti */
+
+#Dotazník .rsvp-deadline-label {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+#Dotazník .rsvp-deadline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 600;
+  color: var(--burgundy);
+  line-height: 1.3;
+  margin: 6px 0 18px;
+}
+
+#Dotazník .rsvp-instruction {
+  max-width: 650px;
+  margin: 0 auto 24px;
+}
+
+.rsvp-instruction em {
+  color: var(--burgundy);
+}
+
+/* Tlačítko dotazníku */
+
+.rsvp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 16px 26px;
+  border: 1px solid var(--burgundy);
+  border-radius: 5px;
+  background: var(--burgundy);
+  color: var(--bg);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease,
+              transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.rsvp-button:not(:disabled):hover {
+  background: #701a28;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(139, 32, 49, 0.15);
+}
+
+.rsvp-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.rsvp-button:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 4px;
+}
+
+.rsvp-button svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  stroke-width: 1.6;
+}
+
+#Dotazník .rsvp-button-note {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+/* Svatební balíčky */
+
+.rsvp-packages {
+  max-width: 800px;
+  margin: 48px auto 0;
+}
+
+.rsvp-packages-heading {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--burgundy);
+  margin: 0 0 15px;
+}
+
+#Dotazník .rsvp-packages-intro {
+  max-width: 650px;
+  margin: 0 auto 28px;
+}
+
+.rsvp-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Jednotlivé karty */
+
+.rsvp-package {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 28px 24px;
+  border: 1px solid var(--gold-border);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.rsvp-package-icon {
+  color: var(--burgundy);
+  margin-bottom: 12px;
+}
+
+.rsvp-package-icon svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.3;
+}
+
+.rsvp-package h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--burgundy);
+  margin: 0;
+}
+
+#Dotazník .rsvp-package-subtitle {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+
+.rsvp-package-line {
+  width: 75%;
+  height: 1px;
+  background: var(--gold-border);
+  margin: 20px auto;
+}
+
+/* Seznam výhod a výbavy */
+
+#Dotazník .rsvp-package-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  width: 100%;
+  text-align: left;
+}
+
+#Dotazník .rsvp-package-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.rsvp-package-list svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  color: var(--burgundy);
+  stroke-width: 1.5;
+}
+
+/* Zakončení karet */
+
+#Dotazník .rsvp-package-ending {
+  width: 100%;
+  margin: auto 0 0;
+  padding-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--burgundy);
+  border-top: 1px solid var(--gold-border);
+}
+
+#Dotazník .rsvp-groom-note {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--burgundy);
+  margin: 22px 0 0;
+}
+
+#Dotazník .rsvp-thanks {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   RSVP – MOBILNÍ VERZE
+   ========================================= */
+
+@media (max-width: 650px) {
+
+  .rsvp-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 12px;
+  }
+
+  .rsvp-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .rsvp-headline {
+    font-size: 2.5rem;
+    margin: 12px 0 15px;
+  }
+
+  .rsvp-packages {
+    margin-top: 35px;
+  }
+
+  .rsvp-packages-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .rsvp-package {
+    padding: 24px 20px;
+  }
+
+  .rsvp-package h4 {
+    font-size: 1.8rem;
+  }
+
+  #Dotazník .rsvp-package-list li {
+    font-size: 0.85rem;
+    padding: 8px 0;
+  }
+
+  .rsvp-button {
+    padding: 14px 16px;
+    gap: 9px;
+    font-size: 0.8rem;
+  }
+
+  .rsvp-divider {
+    margin: 22px auto;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-button {
+    transition: none;
+  }
+
+  .rsvp-button:not(:disabled):hover {
+    transform: none;
+  }
+}
+
+/* ==================================
+   MÍSTO KONÁNÍ
+================================== */
+
+.venue-headline {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--burgundy);
+  margin: 15px 0 20px;
+}
+
+.venue-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 600;
+  color: var(--burgundy);
+  line-height: 1.3;
+  margin: 20px 0 8px;
+}
+
+#Místo .venue-intro {
+  font-style: italic;
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+/* Obřad, hostina a párty */
+
+.venue-events {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.venue-event {
+  text-align: center;
+}
+
+.venue-event svg {
+  width: 36px;
+  height: 36px;
+  color: var(--burgundy);
+  stroke-width: 1.3;
+  margin-bottom: 8px;
+}
+
+.venue-event h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 0;
+}
+
+#Místo .venue-event p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 5px 0 0;
+}
+
+/* Oddělovací linka se srdíčkem */
+
+.venue-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 240px;
+  margin: 25px auto;
+  color: var(--burgundy);
+}
+
+.venue-divider::before,
+.venue-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-border);
+}
+
+.venue-divider span {
+  font-size: 25px;
+  line-height: 1;
+}
+
+/* Adresa */
+
+#Místo .venue-address {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 15px auto;
+  font-size: 0.9rem;
+}
+
+.venue-address svg {
+  width: 19px;
+  height: 19px;
+  color: var(--burgundy);
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+/* Tlačítko mapy */
+
+.venue-map-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 12px 22px;
+  border: 1px solid var(--burgundy);
+  border-radius: 4px;
+  color: var(--burgundy);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background 0.3s ease,
+              color 0.3s ease;
+}
+
+.venue-map-button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+.venue-map-button:hover {
+  background: var(--burgundy);
+  color: var(--bg);
+}
+
+.venue-map-button:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 4px;
+}
+
+#Místo .venue-note {
+  max-width: 580px;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+  margin: 20px auto 0;
+  line-height: 1.8;
+}
+
+/* ==================================
+   MÍSTO KONÁNÍ – MOBIL
+================================== */
+
+@media (max-width: 768px) {
+
+  .venue-headline {
+    font-size: 2.5rem;
+    margin: 12px 0 15px;
+  }
+
+  .venue-image {
+    margin: 15px auto 20px;
+  }
+
+  .venue-name {
+    font-size: 2rem;
+  }
+
+  #Místo .venue-intro {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+  }
+
+  .venue-events {
+    gap: 10px;
+    margin: 25px auto;
+  }
+
+  .venue-event svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .venue-event h4 {
+    font-size: 1.4rem;
+  }
+
+  #Místo .venue-event p {
+    font-size: 0.7rem;
+  }
+
+  .venue-map-button {
+    font-size: 0.8rem;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  #Místo .venue-note {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue-image {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .venue-map-button {
+    transition: none;
+  }
+}
+
+/* ==================================
+   UBYTOVÁNÍ
+================================== */
+
+.stay-headline {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--burgundy);
+  margin: 15px 0 20px;
+}
+
+#Ubytování .stay-intro {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  font-style: italic;
+}
+
+/* Fotografie ubytování */
+
+.stay-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 760px;
+  margin: 25px auto 35px;
+}
+
+.stay-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 8px 25px rgba(70, 35, 40, 0.08);
+}
+
+/* Jednotlivé informace */
+
+.stay-details {
+  max-width: 700px;
+  margin: 30px auto;
+  text-align: left;
+}
+
+.stay-item {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 22px 0;
+}
+
+.stay-item:not(:last-child) {
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.stay-item > svg {
+  width: 38px;
+  height: 38px;
+  color: var(--burgundy);
+  stroke-width: 1.3;
+  margin-top: 5px;
+}
+
+.stay-item h4,
+.stay-reservation h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+#Ubytování .stay-item p {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  margin: 0;
+}
+
+#Ubytování .stay-item .stay-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 12px 0 0;
+}
+
+/* Rezervace ubytování */
+
+.stay-reservation {
+  max-width: 550px;
+  margin: 25px auto;
+  text-align: center;
+}
+
+.stay-reservation > svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.3;
+  color: var(--burgundy);
+  margin-bottom: 10px;
+}
+
+#Ubytování .stay-reservation p {
+  font-size: 0.9rem;
+  margin: 10px 0 20px;
+}
+
+/* Závěrečný vtipný text */
+
+#Ubytování .stay-note {
+  max-width: 600px;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--burgundy);
+  line-height: 1.8;
+  margin: 25px auto 0;
+}
+
+/* ==================================
+   UBYTOVÁNÍ – MOBILNÍ VERZE
+================================== */
+
+@media (max-width: 768px) {
+
+  .stay-headline {
+    font-size: 2.5rem;
+    margin: 12px 0 15px;
+  }
+
+  #Ubytování .stay-intro {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+  }
+
+  .stay-gallery {
+    gap: 8px;
+    margin: 20px auto;
+  }
+
+  .stay-details {
+    margin: 20px auto;
+  }
+
+  .stay-item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px 0;
+  }
+
+  .stay-item > svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .stay-item h4,
+  .stay-reservation h4 {
+    font-size: 1.5rem;
+  }
+
+  #Ubytování .stay-item p {
+    font-size: 0.85rem;
+  }
+
+  #Ubytování .stay-item .stay-price {
+    font-size: 1.4rem;
+  }
+
+  #Ubytování .stay-reservation p,
+  #Ubytování .stay-note {
+    font-size: 0.8rem;
+  }
+
+}
+
+/* ==================================
+   DOPRAVA A PARKOVÁNÍ
+================================== */
+
+.travel-layout {
+  max-width: 760px;
+  margin: 35px auto;
+}
+
+.travel-row {
+  display: grid;
+  align-items: center;
+  gap: 35px;
+  padding: 30px 35px;
+  text-align: left;
+}
+
+/* Doprava – jemné barevné pozadí */
+
+.travel-arrival {
+  grid-template-columns: 130px minmax(0, 1fr);
+  background: #f0e7e1;
+  border-radius: 4px;
+}
+
+/* Parkování – obrácené rozložení */
+
+.travel-parking {
+  grid-template-columns: minmax(0, 1fr) 130px;
+  margin-top: 15px;
+}
+
+/* Ilustrace */
+
+.travel-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--burgundy);
+}
+
+.travel-illustration svg {
+  display: block;
+  width: 110px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Nadpisy */
+
+#Doprava .travel-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+/* Jemná linka pod nadpisem */
+
+.travel-line {
+  width: 50px;
+  height: 1px;
+  background: var(--burgundy);
+  opacity: 0.4;
+  margin: 0 0 15px;
+}
+
+/* Text */
+
+#Doprava .travel-text p {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+#Doprava .travel-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Závěrečný text */
+
+#Doprava .travel-note {
+  max-width: 600px;
+  margin: 20px auto 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--burgundy);
+  text-align: center;
+}
+
+/* ==================================
+   DOPRAVA A PARKOVÁNÍ – MOBIL
+================================== */
+
+@media (max-width: 768px) {
+
+  .travel-layout {
+    margin: 25px auto;
+  }
+
+  .travel-row {
+    gap: 15px;
+    padding: 22px 15px;
+  }
+
+  .travel-arrival {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+
+  .travel-parking {
+    grid-template-columns: minmax(0, 1fr) 65px;
+    margin-top: 10px;
+  }
+
+  .travel-illustration svg {
+    width: 65px;
+  }
+
+  #Doprava .travel-text h3 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+
+  .travel-line {
+    width: 35px;
+    margin-bottom: 10px;
+  }
+
+  #Doprava .travel-text p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  #Doprava .travel-note {
+    font-size: 0.8rem;
+  }
+
+}
+
+
+
+/* ==================================
+   SVATEBNÍ DARY
+================================== */
+
+/* Osobní svatební dopis */
+
+.gift-letter {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 680px;
+  margin: 25px auto 0;
+  padding: 0 15px;
+  text-align: left;
+}
+
+/* Oslovení hostů */
+
+#Dary .gift-greeting {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--burgundy);
+  text-align: left;
+  margin: 0 0 18px;
+}
+
+/* Text dopisu */
+
+#Dary .gift-letter-text p {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--text);
+  text-align: left;
+  margin: 0 0 15px;
+}
+
+#Dary .gift-letter-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Zarovnání podpisu doprava */
+
+.gift-signature-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.gift-signature-block {
+  text-align: center;
+}
+
+/* S láskou */
+
+.gift-love {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+/* Podpis novomanželů */
+
+.gift-signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--burgundy);
+}
+
+/* Srdíčko pod podpisem */
+
+.gift-heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 130px;
+  max-width: 100%;
+  margin: 8px auto 0;
+  color: var(--burgundy);
+}
+
+.gift-heart::before,
+.gift-heart::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-border);
+}
+
+.gift-heart span {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* ==================================
+   SVATEBNÍ DARY – MOBILNÍ VERZE
+================================== */
+
+@media (max-width: 768px) {
+
+  .gift-letter {
+    margin-top: 18px;
+    padding: 0 5px;
+  }
+
+  #Dary .gift-greeting {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+
+  #Dary .gift-letter-text p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  .gift-signature-row {
+    margin-top: 15px;
+  }
+
+  .gift-love {
+    font-size: 0.75rem;
+  }
+
+  .gift-signature {
+    font-size: 1.7rem;
+  }
+
+  .gift-heart {
+    width: 110px;
+    margin-top: 5px;
+  }
+
+  .gift-heart span {
+    font-size: 1.2rem;
+  }
+
+}
+
+
   </style>
 </head>
 
@@ -1168,7 +2954,17 @@ body.wedding-unlocked #intro {
 
 
 <div id="intro">
-  <div class="intro-flowers"></div>
+  <div class="intro-flowers" aria-hidden="true">
+
+  <img src="kvetina-levy-horni.png"
+       class="intro-flower-top"
+       alt="">
+
+  <img src="kvetina-pravy-dolni.png"
+       class="intro-flower-bottom"
+       alt="">
+
+</div>
 
   <div class="intro-content">
     <div class="intro-monogram">
@@ -1197,11 +2993,50 @@ body.wedding-unlocked #intro {
     <section class="hero">
       <div class="hero-container">
         <div class="headline">Budeme se brát</div>
-        <div class="names">Míša <span>&amp;</span> Peters</div>
+        <div class="names">Michaela <span>&amp;</span> Petr</div>
         
-        <div class="countdown">
-          Zbývá <strong id="days" data-date="2027-06-05">–</strong> dní
-        </div>
+        <div class="countdown" id="wedding-countdown">
+
+  <div class="countdown-divider">
+    <span>♡</span>
+  </div>
+
+  <div class="countdown-content" id="countdown-content">
+
+    <p class="countdown-intro">Už jen</p>
+
+    <div class="countdown-values">
+
+      <div class="countdown-unit">
+        <strong id="days">–</strong>
+        <span id="days-label">dní</span>
+      </div>
+
+      <div class="countdown-unit">
+        <strong id="hours">–</strong>
+        <span id="hours-label">hodin</span>
+      </div>
+
+      <div class="countdown-unit">
+        <strong id="minutes">–</strong>
+        <span id="minutes-label">minut</span>
+      </div>
+
+    </div>
+
+    <p class="countdown-outro">
+      než si řekneme ANO
+    </p>
+
+  </div>
+
+  <p class="countdown-finished" id="countdown-finished" hidden>
+    Náš velký den je tady! ♡
+  </p>
+
+  <div class="countdown-bottom-line"></div>
+
+</div>
 
         <div class="when-where">
           <strong>Sobota 5. června 2027</strong><br>
@@ -1232,7 +3067,7 @@ body.wedding-unlocked #intro {
     <a href="#Doprava">Doprava a parkování</a>
     <a href="#Dresscode">Dress code</a>
     <a href="#Dary">Dary</a>
-    <a href="#Dotazník">Dotazník</a>
+    <a href="#Dotazník">Potvrzení účasti</a>
     <a href="#Kontakty">Kontakty</a>
     <a href="#FAQ">FAQ</a>
   </div>
@@ -1349,160 +3184,911 @@ body.wedding-unlocked #intro {
 
       <hr class="section-divider">
       
-      <div class="section-block reveal" id="Místo">
-        <h2>Místo konání</h2>
-        <p>
-          <strong>Obřad, Hostina a Párty</strong><br>
-          Zámecký dvůr Černousy<br>
-          Černousy 50, 46373 Černousy<br>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Z%C3%A1meck%C3%BD%20dv%C5%AFr%20%C4%8Cernousy" target="_blank" rel="noopener">Zobrazit mapu</a>
-        </p>
-        <img src="zameckydvurcernousy.jpg"
-              alt="Zámecký dvůr Černousy"
-              class="venue-image">
-      </div>
-
-      <hr class="section-divider">
-
-      <div class="section-block reveal" id="Ubytování">
-        <h2>Ubytování</h2>
-        <p> 
-          Na místě bude k dispozici ubytování pro celou kapacitu hostů. Prosíme o co nejdřívější kontakt v rámci Dotazníku umístěném na konci stránky, zda budete chtít využít ubytování na místě akce. Je nutné vás rozdělit do volných pokojů dle jejich kapacity.<br>
-          <br>
-          Ubytovaní na místě je možné i den před svatbou. Nevěsta i ženich budou již na místě přítomny. Pokud si s námi chcete udělat hezký večer a posedět, nechcete následující den spěchat či rádi pomůžete nervozní nevěstě s přípravou místa jste srdečně zváni.<br>
-          <br>
-         <strong> Ubytování je hrazeno pouze nejbližší rodině! <br></strong>
-          <br>
-         <strong>Cena za osobu: 790 Kč na noc se snídaní <br></strong>
-        </p>
-      </div>
-
-      <hr class="section-divider">
-
-      <div class="section-block reveal" id="Doprava">
-        <h2>Doprava a parkování</h2>
-         <div class="transport-grid">
- 
-          <div class="transport-card">
-          <h3>Doprava</h3><br>
-          <p>Doprava na svatbu je vlastní. <br> Do Černous se dostanete i pohodlně přímým vlakem z Liberce. Na vlakovém nádraží v Černousech vás po předchozí domluvě může někdo vyzvednou.<br> Pokud se z nějakého důvodu nemůžete dopravit po vlastní ose, dejte nám vědět v Dotazníku na konci stránky a zajistíme spolujízdu s někým z našich hostů.</p>
-          <p>Z důvodu možného ubytování přímo na místě svatby není aktuálně zařízená jakákoliv doprava z místa akce.</p>
-          <p>Děkujeme. </p>
-          <br> </div>
-          <div class="transport-card">
-          <h3>Parkování</h3><br>
-          <p>Z důvodů plánu konání obřadu venku, nebude využito pro parkování hlavní parkoviště areálu. Můžete však využít parkování na druhém parkovišti v okolí sýpek. Od hlavního parkoviště budete navedeni pomocí šipek. </p>
-    </div>
-      </div>
-</div>
-      <hr class="section-divider">
-
-      <div class="section-block reveal" id="Dresscode">
-        <h2>Dress code</h2>
-        <p> 
-          <strong>Garden Elegance</strong><br>
-          Prosíme o elegantní oblečení v přírodních a tlumených tónech. <br>
-          <br>
-          <strong>Doporučené barvy:</strong><br>
-           bordó / vínová<br>
-           šalvějově zelená<br>
-           olivová<br>
-           béžová<br>
-           champagne <br>
-           světle růžová <br>
-           hnědá<br>
-           <br>
-           Barevná paleta je pro vás inspirací, nikoliv povinností. Nejdůležitější je, abyste se cítili pohodlně a užili si náš den společně s námi. Prosíme pouze o vynechání čistě bílých a krémových outfitů! Tyto barvy jsou vyhrazeny pouze nevěstě.<br>
-           Děkujeme.<br>
-        </p>
-        <img src="dresscode.png"
-              alt="Dress code"
-              class="venue-image">
-      </div>
       
-      <div class="section-block reveal" id="Dary">
-        <h2>Dary</h2>
-        <p> 
-          Přemýšlíte-li nad svatebním darem, vězte, že už společnou domácnost máme téměř vybavenou.<br>
-          <br>
-          Největší radost nám proto udělá finanční příspěvek, který využijeme na společné zážitky, cestování a naši budoucnost.<br>
-          <br>  
-          Děkujeme, že tento výjimečný den oslavíte spolu s námi. ❤️ <br>
-        </p>
-      </div>
+<!-- MÍSTO KONÁNÍ -->
+<div class="section-block reveal" id="Místo">
+
+  <h2>Místo konání</h2>
+
+  <h3 class="venue-headline">
+    Tady začne naše další kapitola
+  </h3>
+
+  <img src="zameckydvurcernousy.jpg"
+       alt="Zámecký dvůr Černousy"
+       class="venue-image">
+
+  <h3 class="venue-name">
+    Zámecký dvůr Černousy
+  </h3>
+
+  <p class="venue-intro">
+    Jedno místo, jeden velký den
+    a spousta společných vzpomínek.
+  </p>
+
+  <!-- Co nás na místě čeká -->
+
+  <div class="venue-events">
+
+    <div class="venue-event">
+      <i data-lucide="heart"></i>
+      <h4>Obřad</h4>
+      <p>Řekneme si ANO</p>
+    </div>
+
+    <div class="venue-event">
+      <i data-lucide="utensils"></i>
+      <h4>Hostina</h4>
+      <p>Společně si připijeme</p>
+    </div>
+
+    <div class="venue-event">
+      <i data-lucide="music"></i>
+      <h4>Párty</h4>
+      <p>Protancujeme noc</p>
+    </div>
+
+  </div>
+
+  <!-- Oddělovací linka -->
+
+  <div class="venue-divider" aria-hidden="true">
+    <span>♡</span>
+  </div>
+
+  <!-- Adresa a mapa -->
+
+  <p class="venue-address">
+    <i data-lucide="map-pin"></i>
+    <span>Černousy 50, 46373 Černousy</span>
+  </p>
+
+  <a class="venue-map-button"
+     href="https://www.google.com/maps/search/?api=1&query=Z%C3%A1meck%C3%BD%20dv%C5%AFr%20%C4%8Cernousy"
+     target="_blank"
+     rel="noopener">
+
+    <i data-lucide="map"></i>
+    Najít cestu k našemu ANO
+    <i data-lucide="arrow-up-right"></i>
+
+  </a>
+
+  <p class="venue-note">
+    Vše se odehraje na jednom místě,
+    takže žádné přejíždění.
+    Jen si užívat náš společný den.
+  </p>
+
+</div>
+
 
       <hr class="section-divider">
 
-      <div class="section-block reveal" id="Dotazník">
-        <h2>Dotazník účasti</h2>
-        <p>Prosíme potvrdit účast do 15. února 2026.</p>
-        <a class="btn-rsvp" href="https://eur02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fforms.gle%2FQ1tV5g5Vm5uk8DV87&data=05%7C02%7Cmichaela.vinklarkova%40knorr-bremse.com%7C45e60444564d463b115f08de9af03b07%7C66f6821e0a304a068b8b901bbfd2bc60%7C0%7C0%7C639118554548489240%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C80000%7C%7C%7C&sdata=afjQU6VcbxFkCf1woEY1samtkVy%2FzZdfr055ifeD7KE%3D&reserved=0" target="_blank" rel="noopener">Klikni sem pro potvrzení účasti</a>
+      
+<!-- UBYTOVÁNÍ -->
+<div class="section-block reveal" id="Ubytování">
+
+  <h2>Ubytování</h2>
+
+  <h3 class="stay-headline">
+    Až dotančíme...
+  </h3>
+
+  <p class="stay-intro">
+    Po dni plném emocí, dobrého jídla
+    a tanečních kreací si každý zaslouží
+    místo, kde složí hlavu.
+  </p>
+
+  <!-- Fotografie ubytování -->
+
+  <div class="stay-gallery">
+    <img src="ubytovani-1.jpg"
+         alt="Pokoj v Zámeckém dvoře Černousy"
+         loading="lazy">
+
+    <img src="ubytovani-2.jpg"
+         alt="Interiér ubytování"
+         loading="lazy">
+  </div>
+
+  <!-- Informace o ubytování -->
+
+  <div class="stay-details">
+
+    <div class="stay-item">
+      <i data-lucide="bed-double"></i>
+
+      <div>
+        <h4>Kde složit hlavu?</h4>
+        <p>Na místě bude k dispozici ubytování pro celou kapacitu hostů. Prosíme o co nejdřívější kontakt v rámci Dotazníku umístěném na konci stránky, zda budete chtít využít ubytování na místě akce. Je nutné vás rozdělit do volných pokojů dle jejich kapacity.</p>
       </div>
+    </div>
+
+    <div class="stay-item">
+      <i data-lucide="calendar-days"></i>
+
+      <div>
+        <h4>Chcete dorazit už v pátek?</h4>
+        <p>Ubytovaní na místě je možné i den před svatbou. Nevěsta i ženich budou již na místě přítomny. Pokud si s námi chcete udělat hezký večer a posedět, nechcete následující den spěchat či rádi pomůžete nervozní nevěstě s přípravou místa jste srdečně zváni.</p>
+      </div>
+    </div>
+
+    <div class="stay-item">
+      <i data-lucide="wallet"></i>
+
+      <div>
+        <h4>Cena ubytování</h4>
+
+        <p>Ubytování je hrazeno pouze nejbližší rodině!</p>
+
+        <p class="stay-price">
+          Cena za osobu: 790 Kč na noc se snídaní
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Oddělovací linka -->
+
+  <div class="venue-divider" aria-hidden="true">
+    <span>♡</span>
+  </div>
+
+  <!-- Odkaz na potvrzení účasti -->
+
+  <div class="stay-reservation">
+
+    <i data-lucide="clipboard-check"></i>
+
+    <h4>Máte zájem o ubytování?</h4>
+
+    <p>
+      Dejte nám vědět ve svatebním dotazníku,
+      ať víme, s kolika nocležníky
+      máme počítat.
+    </p>
+
+    <a href="#Dotazník" class="venue-map-button">
+      Přejít k potvrzení účasti
+      <i data-lucide="arrow-right"></i>
+    </a>
+
+  </div>
+
+  <p class="stay-note">
+    Postel doporučujeme rezervovat předem.
+    Taneční parket sice bude k dispozici celý večer,
+    ale na spaní příliš pohodlný není. ♡
+  </p>
+
+</div>
+
+
+      <hr class="section-divider">
+
+      
+<!-- DOPRAVA A PARKOVÁNÍ -->
+
+<div class="section-block reveal" id="Doprava">
+
+  <h2>Doprava a parkování</h2>
+
+  <div class="travel-layout">
+
+    <!-- DOPRAVA -->
+
+    <div class="travel-row travel-arrival">
+
+      <div class="travel-illustration">
+
+        <svg viewBox="0 0 90 75"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+          <path d="M12 41 L22 21 Q24 17 30 17
+                   H60 Q66 17 68 23 L77 41"/>
+
+          <rect x="9" y="39"
+                width="72" height="23" rx="6"/>
+
+          <path d="M15 62 V69 H27 V62
+                   M63 62 V69 H75 V62
+                   M26 23 H64 L70 36 H20 Z
+                   M34 53 H56"/>
+
+          <ellipse cx="22" cy="50" rx="6" ry="3"/>
+          <ellipse cx="68" cy="50" rx="6" ry="3"/>
+
+          <path d="M45 17
+                   C25 4 41 -3 45 7
+                   C49 -3 65 4 45 17 Z"
+                fill="#f0e7e1"/>
+
+        </svg>
+
+      </div>
+
+      <div class="travel-text">
+
+        <h3>Doprava</h3>
+
+        <div class="travel-line"></div>
+
+        <p>Doprava na svatbu je vlastní. <br> Do Černous se dostanete i pohodlně přímým vlakem z Liberce. Na vlakovém nádraží v Černousech vás po předchozí domluvě může někdo vyzvednou.<br> Pokud se z nějakého důvodu nemůžete dopravit po vlastní ose, dejte nám vědět v Dotazníku na konci stránky a zajistíme spolujízdu s někým z našich hostů.</p>
+
+        <p>Z důvodu možného ubytování přímo na místě svatby není aktuálně zařízená jakákoliv doprava z místa akce.</p>
+
+      </div>
+
+    </div>
+
+    <!-- PARKOVÁNÍ -->
+
+    <div class="travel-row travel-parking">
+
+      <div class="travel-text">
+
+        <h3>Parkování</h3>
+
+        <div class="travel-line"></div>
+
+        <p>Z důvodů plánu konání obřadu venku, nebude využito pro parkování hlavní parkoviště areálu. Můžete však využít parkování na druhém parkovišti v okolí sýpek. Od hlavního parkoviště budete navedeni pomocí šipek.</p>
+
+      </div>
+
+      <div class="travel-illustration">
+
+        <svg viewBox="0 0 110 100"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+          <rect x="66" y="8"
+                width="34" height="34" rx="5"/>
+
+          <path d="M78 34 V16 H84
+                   C94 16 94 25 84 25 H78"/>
+
+          <path d="M83 42 V86 M72 86 H94"/>
+
+          <path d="M12 61 L20 43
+                   Q22 39 28 39 H44
+                   Q50 39 53 45 L60 61"/>
+
+          <rect x="8" y="60"
+                width="56" height="20" rx="5"/>
+
+          <path d="M13 80 V87 H23 V80
+                   M49 80 V87 H59 V80
+                   M19 45 H47 L53 57 H14 Z
+                   M29 73 H43"/>
+
+          <ellipse cx="19" cy="68" rx="5" ry="3"/>
+          <ellipse cx="53" cy="68" rx="5" ry="3"/>
+
+        </svg>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="venue-divider" aria-hidden="true">
+    <span>♡</span>
+  </div>
+
+  <p class="travel-note">
+    Přejeme vám šťastnou cestu
+    a těšíme se na vás!
+  </p>
+
+</div>
+
+      <hr class="section-divider">
+
+     
+<div class="section-block reveal" id="Dresscode">
+
+  <h2>Dress code</h2>
+
+  <a href="dresscode.png"
+     target="_blank"
+     rel="noopener"
+     class="dresscode-image-link">
+
+    <img src="dresscode.png"
+         alt="Garden Elegance – svatební barevná paleta: bordó, šalvějově zelená, olivová, champagne, pudrově růžová, starorůžová a béžová."
+         class="dresscode-image">
+
+  </a>
+
+  <p class="dresscode-zoom-hint">
+    Kliknutím na obrázek jej můžete zvětšit.
+  </p>
+
+  <p class="dresscode-description">
+    Barevná paleta je pro vás inspirací,
+    nikoliv povinností. Nejdůležitější je,
+    abyste se cítili pohodlně a užili si
+    náš den společně s námi.
+  </p>
+
+  <p class="dresscode-note">
+    Prosíme pouze o vynechání čistě bílých
+    a krémových outfitů. Tyto barvy jsou
+    vyhrazeny pouze nevěstě.
+  </p>
+
+  <p><em>Děkujeme. ♡</em></p>
+
+</div>
+
+<hr class="section-divider">
+
+
+<!-- SVATEBNÍ DARY -->
+
+<div class="section-block reveal" id="Dary">
+
+  <h2>Svatební dary</h2>
+
+  <div class="gift-letter">
+
+    <h3 class="gift-greeting">
+      Milí svatební hosté,
+    </h3>
+
+    <div class="gift-letter-text">
+
+      <p>
+        Největším darem pro nás bude,
+        že tento výjimečný den strávíte
+        společně s námi.
+      </p>
+
+      <p>
+        Pokud nás přesto budete chtít obdarovat,
+        naše domácnost je již téměř vybavená.
+        Místo věcných darů proto oceníme
+        finanční příspěvek na naše společné sny,
+        cestování a budoucnost.
+      </p>
+
+      <p>
+        Děkujeme, že nám pomáháte psát
+        další kapitolu našeho příběhu.
+      </p>
+
+    </div>
+
+    <div class="gift-signature-row">
+
+      <div class="gift-signature-block">
+
+        <div class="gift-love">
+          S láskou
+        </div>
+
+        <div class="gift-signature">
+          Michaela &amp; Petr
+        </div>
+
+        <div class="gift-heart" aria-hidden="true">
+          <span>♡</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+      <hr class="section-divider">
+
+      
+<!-- POTVRZENÍ ÚČASTI -->
+<div class="section-block reveal" id="Dotazník">
+
+  <h2>Potvrzení účasti</h2>
+
+  <h3 class="rsvp-headline">Budete u toho s námi?</h3>
+
+  <div class="rsvp-intro">
+    <p>My už máme jasno. Řekneme si ANO!</p>
+
+    <p>
+      Náš velký den by ale nebyl úplný bez lidí,
+      které máme rádi. Dejte nám proto vědět,
+      zda ho oslavíte společně s námi.
+    </p>
+  </div>
+
+  <div class="rsvp-divider" aria-hidden="true">
+    <span></span>
+    <span class="rsvp-heart">♡</span>
+    <span></span>
+  </div>
+
+  <p class="rsvp-deadline-label">
+    Na vaše odpovědi se těšíme do
+  </p>
+
+  <p class="rsvp-deadline">
+    15. února 2027
+  </p>
+
+  <p class="rsvp-instruction">
+    Dotazník prosím vyplňte, ať už dorazíte, nebo ne.
+    <br>
+    <em>I vaše NE nám pomůže s plánováním našeho ANO.</em>
+  </p>
+
+  <!-- TLAČÍTKO PRO BUDOUCÍ APLIKACI -->
+  <button class="rsvp-button" type="button" disabled>
+    <i data-lucide="mail-check"></i>
+    Vyplnit svatební dotazník
+    <i data-lucide="arrow-right"></i>
+  </button>
+
+  <p class="rsvp-button-note">
+    Zabere vám to jen pár minut.
+  </p>
+
+  <!-- SVATEBNÍ BALÍČKY -->
+  <div class="rsvp-packages">
+
+    <h3 class="rsvp-packages-heading">
+      Malé svatební upozornění
+    </h3>
+
+    <p class="rsvp-packages-intro">
+      Protože nevěsta miluje plánování a ženich má rád klid,
+      připravili jsme pro vás s trochou nadsázky
+      dva svatební balíčky.
+    </p>
+
+    <div class="rsvp-packages-grid">
+
+      <!-- COMFORT -->
+      <div class="rsvp-package">
+
+        <div class="rsvp-package-icon">
+          <i data-lucide="wine"></i>
+        </div>
+
+        <h4>COMFORT</h4>
+
+        <p class="rsvp-package-subtitle">
+          Pro hosty s potvrzenou účastí
+        </p>
+
+        <div class="rsvp-package-line"></div>
+
+        <ul class="rsvp-package-list">
+          <li>
+            <i data-lucide="armchair"></i>
+            <span>Pohodlné místo u stolu</span>
+          </li>
+
+          <li>
+            <i data-lucide="utensils"></i>
+            <span>Spousta dobrého jídla</span>
+          </li>
+
+          <li>
+            <i data-lucide="wine"></i>
+            <span>Něco dobrého na připití</span>
+          </li>
+
+          <li>
+            <i data-lucide="music"></i>
+            <span>Tanec a veselí</span>
+          </li>
+
+          <li>
+            <i data-lucide="heart"></i>
+            <span>Úsměv na tváři nevěsty</span>
+          </li>
+        </ul>
+
+        <p class="rsvp-package-ending">
+          Podmínka? Jeden vyplněný dotazník.
+        </p>
+
+      </div>
+
+      <!-- SURVIVAL -->
+      <div class="rsvp-package">
+
+        <div class="rsvp-package-icon">
+          <i data-lucide="backpack"></i>
+        </div>
+
+        <h4>SURVIVAL</h4>
+
+        <p class="rsvp-package-subtitle">
+          Pro neohlášené dobrodruhy
+        </p>
+
+        <div class="rsvp-package-line"></div>
+
+        <ul class="rsvp-package-list">
+          <li>
+            <i data-lucide="armchair"></i>
+            <span>Vlastní skládací židlička</span>
+          </li>
+
+          <li>
+            <i data-lucide="sandwich"></i>
+            <span>Řízek v chlebu</span>
+          </li>
+
+          <li>
+            <i data-lucide="cup-soda"></i>
+            <span>Vlastní zásoby pití</span>
+          </li>
+
+          <li>
+            <i data-lucide="message-circle"></i>
+            <span>Dobře promyšlená výmluva</span>
+          </li>
+
+          <li>
+            <i data-lucide="shield"></i>
+            <span>Notná dávka odvahy čelit nevěstě</span>
+          </li>
+        </ul>
+
+        <p class="rsvp-package-ending">
+          Dobrodružství bez příplatku.
+        </p>
+
+      </div>
+
+    </div>
+
+    <p class="rsvp-groom-note">
+      Ženich osobně doporučuje první variantu. ♡
+    </p>
+
+  </div>
+
+  <div class="rsvp-divider" aria-hidden="true">
+    <span></span>
+    <span class="rsvp-heart">♡</span>
+    <span></span>
+  </div>
+
+  <p class="rsvp-thanks">
+    Ale teď vážně – moc se na vás těšíme a děkujeme,
+    že nám pomáháte s přípravami našeho velkého dne!
+  </p>
+
+</div>
+
 
       <hr class="section-divider">
 
       <div class="section-block reveal" id="Kontakty">
-        <h2>Kontakty</h2>
-        <p> 
-          V případě jakýchkoli dotazů a problémů nás neváhejte kontaktovat na níže uvedených telefonních číslech. V den svatby se prosím obracejte pouze na svědkyni nevěsty, ženich ani nevěsta nebudou mít s největší pravděpodobností k dispozici telefon. <br>
-          <br></p>
-          <div class="contacts-grid">
-          <div class="contact-card">
-          <h3>Nevěsta</h3><br>
-          Michaela Vinklárková <br>
-          Tel: 603 394 867<br>
-          <br></div>
-          <div class="contact-card">
-          <h3>Ženich</h3><br>
-          Petr Knop <br>
-          Tel: 720 481 914<br>
-          <br></div>
-          <div class="contact-card">
-          <h3>Svědkyně</h3><br>
-          Monika Vinklárková <br>
-          Tel: 608 435 138 <br>
-        </div>
-        </div>
+
+  <h2>Svatební krizový štáb</h2>
+
+  <p class="contacts-intro">
+    Pro všechny otázky, nejasnosti a drobné svatební katastrofy.
+  </p>
+
+  <div class="contacts-grid">
+
+    <!-- NEVĚSTA -->
+    <div class="contact-card">
+
+      <div class="contact-icon">
+        <i data-lucide="crown"></i>
       </div>
 
-      <div class="section-block reveal" id="FAQ">
-        <h2>Často kladené otázky</h2>
-        <p> 
-          <strong>Mohu přivézt partnera/partnerku?</strong><br>
-          Pokud jsme vás na pozvánce nepozvali i s doprovodem, počítáme prosím pouze s vaší účastí.<br>
-          <br>
-          <strong>Mohu přijet s dětmi?</strong><br>
-          Pokud jsou vaše děti uvedeny na pozvánce, moc rádi je přivítáme. V opačném případě si prosím užijte den bez ratolestí.<br>
-          <br>  
-          <strong>Je svatba venku nebo uvnitř?</strong><br>
-          Obřad i hostina jsou aktuálně plánovány venku. Pro případ nepříznivého počasí máme připravenou i zastřešenou variantu obřadu a hostiny.<br>
-          <br>
-          <strong>Jaký je dress code a je povinný?</strong><br>
-          Veškeré informace o dress codu najdete výše přímo v sekci dress code. Dress code není povinný, ale budeme rádi, když zachováte naše barvy zmíněné v sekci dress code nebo zvolíte jiné jemné a tlumené odstíny. Děkujeme.<br>
-          <br>
-          <strong>Jsou vhodné podpatky na vybrané místo?</strong><br>
-          Svatba by se měla konat na travnaté ploše mezi budovami, proto bychom doporučovali nebrat si jehlové podpatky. Avšak krom obřadu by měla být všude země zpevněná a podpatky by neměly vadit. Tuto volbu tedy necháme na vás.<br>
-          <br>
-          <strong>Kdy je nejpozdější čas příjezdu?</strong><br>
-          Prosíme o příjezd nejpozději do 11:30, abychom mohli zahájit obřad včas.<br>
-          <br>
-          <strong>Můžeme na svatbě fotit?</strong><br>
-          Určitě! Budeme rádi za každou fotografii. Jen během obřadu vás prosíme, abyste si jej co nejvíce užili na vlastní oči a mobil nechali schovaný. Obřad nám bude zaznamenávat fotografka Nikola. Fotky vám posléze velmi rádi poskytneme. Děkujeme za pochopení.<br>
-          <br>
-          <strong>Co když mám potravinovou alergii nebo dietní omezení?</strong><br>
-          Uveďte prosím své dietní omezení v RSVP formuláři a pokusíme se vám vyjít vstříc. Avšak téměř vše jídlo bude podáváno formou rautu, takže si každý si bude moci vybrat podle své chuti.<br>
-          <br>
-          <strong>Je na místě možnost platby kartou?</strong><br>
-          Ano, ubytování je možné uhradit také platební kartou.<br>
-          <br>
-          <strong>Jak dlouho bude oslava trvat?</strong><br>
-          DJ bude hrát tak dlouho, dokud bude chuť slavit a bavit se. Možná i nevěsta přešvihne svojí večerku a zůstane do ranních hodin. 😁 <br>        
-          <br>
-          <strong>Co když budu mít další otázky?</strong><br>
-          Spoustu odpovědí najdete přímo na našem webu, ale pokud vám cokoliv nebude jasné, neváhejte se ozvat. Rádi vám odpovíme na všechny dotazy. Děkujeme. <br>
-        </p>
+      <h3>Nevěsta</h3>
+
+      <p class="contact-name">Michaela Vinklárková</p>
+
+      <p class="contact-role">Hlavní mozek operace</p>
+
+      <p class="contact-description">
+        Ví téměř všechno, protože téměř všechno naplánovala.
+        A co neví, to má nejspíš někde v tabulce.
+      </p>
+
+      <a class="contact-phone" href="tel:+420603394867">
+        <i data-lucide="phone"></i>
+        603 394 867
+      </a>
+
+    </div>
+
+    <!-- ŽENICH -->
+    <div class="contact-card">
+
+      <div class="contact-icon">
+        <i data-lucide="shield"></i>
       </div>
+
+      <h3>Ženich</h3>
+
+      <p class="contact-name">Petr Knop</p>
+
+      <p class="contact-role">Velitel v záloze</p>
+
+      <p class="contact-description">
+        Mistr delegování s jednoduchým rozhodovacím systémem:
+        „Mně je to jedno“ a „Zeptej se Míši“.
+      </p>
+
+      <a class="contact-phone" href="tel:+420720481914">
+        <i data-lucide="phone"></i>
+        720 481 914
+      </a>
+
+    </div>
+
+    <!-- SVĚDKYNĚ -->
+    <div class="contact-card">
+
+      <div class="contact-icon">
+        <i data-lucide="siren"></i>
+      </div>
+
+      <h3>Svědkyně</h3>
+
+      <p class="contact-name">Monika Vinklárková</p>
+
+      <p class="contact-role">Krizová manažerka</p>
+
+      <p class="contact-description">
+        Zachránkyně situací, koordinátorka chaosu
+        a vaše hlavní spojka v den D.
+      </p>
+
+      <a class="contact-phone" href="tel:+420608435138">
+        <i data-lucide="phone"></i>
+        608 435 138
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- SPECIÁLNÍ REŽIM V DEN D -->
+
+  <div class="contacts-wedding-day">
+
+    <div class="contacts-heart-divider">
+      <span>♡</span>
+    </div>
+
+    <h3>Speciální režim v den D</h3>
+
+    <p>
+      Z důvodu plánované změny rodinného stavu budou
+      dne 5. 6. 2027 telefonní linky nevěsty a ženicha
+      dočasně mimo provoz.
+    </p>
+
+    <p>
+      Osobní dostupnost však zůstává zachována,
+      a to především na následujících stanovištích:
+    </p>
+
+    <div class="wedding-stations">
+
+      <div class="wedding-station">
+        <i data-lucide="music"></i>
+        <h4>Nevěsta</h4>
+        <p>Taneční parket</p>
+      </div>
+
+      <div class="wedding-station">
+        <i data-lucide="martini"></i>
+        <h4>Ženich</h4>
+        <p>Bar</p>
+      </div>
+
+    </div>
+
+    <p>
+      Veškeré telefonické dotazy, organizační záležitosti
+      a nečekané krizové situace proto prosím směřujte
+      na naši svědkyni.
+    </p>
+
+    <p class="contacts-thanks">
+      Děkujeme za pochopení a spolupráci. ♡
+    </p>
+
+  </div>
+
+</div>
+
+      
+<hr class="section-divider">
+
+<div class="section-block reveal" id="FAQ">
+
+  <h2>Často kladené otázky</h2>
+
+  <p class="faq-intro">
+    Vše, co by vás před naším velkým dnem mohlo zajímat.
+  </p>
+
+  <div class="faq-list">
+
+    <details class="faq-item">
+      <summary>Mohu přivézt partnera/partnerku?</summary>
+      <div class="faq-answer">
+        <p>Pokud jsme vás na pozvánce nepozvali i s doprovodem,
+        počítáme prosím pouze s vaší účastí.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Mohu přijet s dětmi?</summary>
+      <div class="faq-answer">
+        <p>Pokud jsou vaše děti uvedeny na pozvánce,
+        moc rádi je přivítáme. V opačném případě si
+        prosím užijte den bez ratolestí.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Je svatba venku nebo uvnitř?</summary>
+      <div class="faq-answer">
+        <p>Obřad i hostina jsou aktuálně plánovány venku.
+        Pro případ nepříznivého počasí máme připravenou
+        zastřešenou variantu obřadu i hostiny.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Jaký je dress code a je povinný?</summary>
+      <div class="faq-answer">
+        <p>Dress code není povinný, ale budeme rádi,
+        když se necháte inspirovat našimi svatebními
+        barvami nebo zvolíte jiné jemné a tlumené odstíny.</p>
+
+        <a class="map-link" href="#Dresscode">
+          Zobrazit dress code
+        </a>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Jsou vhodné podpatky na vybrané místo?</summary>
+      <div class="faq-answer">
+        <p>Obřad plánujeme na travnaté ploše mezi budovami,
+        proto doporučujeme spíše širší podpatky než jehlové.
+        Mimo místo obřadu by měla být plocha zpevněná.
+        Konečnou volbu tedy necháme na vás.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Kdy je nejpozdější čas příjezdu?</summary>
+      <div class="faq-answer">
+        <p>Prosíme o příjezd nejpozději do 11:30,
+        abychom mohli zahájit obřad včas.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Můžeme na svatbě fotit?</summary>
+      <div class="faq-answer">
+        <p>Určitě! Budeme rádi za každou fotografii.
+        Jen během obřadu vás prosíme, abyste si jej
+        užili na vlastní oči a mobil nechali schovaný.</p>
+
+        <p>Obřad nám bude zaznamenávat fotografka Nikola.
+        Fotografie vám následně velmi rádi poskytneme.
+        Děkujeme za pochopení.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Co když mám potravinovou alergii nebo dietní omezení?</summary>
+      <div class="faq-answer">
+        <p>Uveďte prosím své dietní omezení v dotazníku
+        účasti a pokusíme se vám vyjít vstříc.
+        Většina jídla bude podávána formou rautu.</p>
+
+        <a class="map-link" href="#Dotazník">
+          Přejít k dotazníku účasti
+        </a>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Je na místě možnost platby kartou?</summary>
+      <div class="faq-answer">
+        <p>Ano, ubytování je možné uhradit
+        také platební kartou.</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Jak dlouho bude oslava trvat?</summary>
+      <div class="faq-answer">
+        <p>DJ bude hrát tak dlouho, dokud bude chuť
+        slavit a bavit se. Možná i nevěsta přešvihne
+        svou večerku a zůstane do ranních hodin. ♡</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Co když budu mít další otázky?</summary>
+      <div class="faq-answer">
+        <p>Pokud vám cokoliv nebude jasné,
+        neváhejte se nám ozvat.
+        Rádi vám odpovíme na všechny dotazy.</p>
+
+        <a class="map-link" href="#Kontakty">
+          Zobrazit kontakty
+        </a>
+      </div>
+    </details>
+
+  </div>
+</div>
+
     </section>
+    <footer class="wedding-footer">
+
+  <div class="footer-heart-divider">
+    <span>♡</span>
+  </div>
+
+  <img
+    src="monogram-svatba.png"
+    alt="Monogram Michaela a Petr"
+    class="footer-monogram"
+    loading="lazy"
+  >
+
+  <div class="footer-names">
+    Michaela &amp; Petr
+  </div>
+
+  <p class="footer-date">
+    5. 6. 2027 · Zámecký dvůr Černousy
+  </p>
+
+  <p class="footer-message">
+    Ty nejkrásnější vzpomínky vznikají s lidmi,
+    které máme rádi.
+  </p>
+
+  <p class="footer-invitation">
+    Těšíme se, až je vytvoříme společně s vámi!
+  </p>
+
+  <p class="footer-credit">
+    Vytvořeno s láskou a trochou svatebního chaosu.
+  </p>
+
+  <div class="footer-heart">♡</div>
+
+</footer>
   </main>
 
   <script>
@@ -1532,42 +4118,79 @@ body.wedding-unlocked #intro {
   </script>
   <script>
     (function() {
-      function parseISODateToLocalMidnight(iso) {
-        if (!iso) return null;
-        var clean = String(iso).trim();
-        if (clean.indexOf('$') === 0) return null;
-        var parts = clean.split('-');
-        if (parts.length !== 3) return null;
-        var y = parseInt(parts[0], 10);
-        var m = parseInt(parts[1], 10);
-        var d = parseInt(parts[2], 10);
-        if (!y || !m || !d) return null;
-        return new Date(y, m - 1, d);
-      }
+      /* SVATEBNÍ ODPOČET */
 
-      function updateCountdown() {
-        var daysEl = document.getElementById('days');
-        if (!daysEl) return;
-        var wedding = parseISODateToLocalMidnight(daysEl.getAttribute('data-date'));
-        if (!wedding) {
-          daysEl.innerText = '—';
-          return;
-        }
-        var today = new Date();
-        today.setHours(0, 0, 0, 0);
-        wedding.setHours(0, 0, 0, 0);
-        var diff = Math.ceil(
-  (wedding.getTime() - today.getTime())
-  / (24 * 60 * 60 * 1000)
-);
-        daysEl.innerText = diff >= 0 ? diff : 0;
-      }
+// Datum a čas svatebního obřadu
+const weddingDate = new Date(
+  '2027-06-05T12:00:00+02:00'
+).getTime();
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', updateCountdown);
-      } else {
-        updateCountdown();
-      }
+// Správné české skloňování
+function countdownLabel(value, one, few, many) {
+  if (value === 1) return one;
+  if (value >= 2 && value <= 4) return few;
+  return many;
+}
+
+// Aktualizace odpočtu
+function updateCountdown() {
+
+  const now = Date.now();
+  const difference = weddingDate - now;
+
+  const content = document.getElementById(
+    'countdown-content'
+  );
+
+  const finished = document.getElementById(
+    'countdown-finished'
+  );
+
+  if (!content || !finished) return;
+
+  // Okamžik svatebního obřadu
+  if (difference <= 0) {
+
+    content.hidden = true;
+    finished.hidden = false;
+
+    return;
+  }
+
+  const totalMinutes = Math.floor(
+    difference / 60000
+  );
+
+  const days = Math.floor(totalMinutes / 1440);
+
+  const hours = Math.floor(
+    (totalMinutes % 1440) / 60
+  );
+
+  const minutes = totalMinutes % 60;
+
+  // Zobrazení hodnot
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = hours;
+  document.getElementById('minutes').textContent = minutes;
+
+  // Správné skloňování
+  document.getElementById('days-label').textContent =
+    countdownLabel(days, 'den', 'dny', 'dní');
+
+  document.getElementById('hours-label').textContent =
+    countdownLabel(hours, 'hodina', 'hodiny', 'hodin');
+
+  document.getElementById('minutes-label').textContent =
+    countdownLabel(minutes, 'minuta', 'minuty', 'minut');
+
+}
+
+// První spuštění
+updateCountdown();
+
+// Automatická aktualizace každou sekundu
+setInterval(updateCountdown, 1000);
 
 /* ANIMACE */
 window.addEventListener("wedding-unlocked", () => {
