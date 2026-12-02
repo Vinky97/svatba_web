@@ -6,40 +6,544 @@
   <script>
   document.documentElement.classList.add("js");
 </script>
-  <title>Míša & Peters — Svatební pozvánka</title>
+  <title>Michaela & Petr — Svatební pozvánka</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Vizuální brána: pouze pro běžné návštěvníky, nikoli bezpečnostní ochrana. */
-    body:not(.wedding-unlocked) { overflow: hidden; }
-    body:not(.wedding-unlocked) #page,
-    body:not(.wedding-unlocked) #intro { display: none; }
-    #wedding-lock {
-      position: fixed; inset: 0; z-index: 20000; background: #f7f3ee;
-      display: flex; align-items: center; justify-content: center;
-      padding: 24px; overflow-y: auto;
-      background-image: linear-gradient(rgba(247,243,238,.92),rgba(247,243,238,.92)), url("kyticka.jpg");
-      background-size: cover; background-position: center;
-    }
-    body.wedding-unlocked #wedding-lock { display: none; }
-    .wedding-lock-card { width: min(100%, 460px); text-align: center;
-      padding: 42px 28px; background: rgba(255,255,255,.88);
-      border: 1px solid rgba(139,32,49,.24); box-shadow: 0 14px 45px rgba(70,35,40,.09); }
-    .wedding-lock-card h1 { font: 500 clamp(2.6rem, 7vw, 4rem)/1.15 "Great Vibes", cursive;
-      color: #8b2031; margin-bottom: 14px; }
-    .wedding-lock-card p { margin: 0 0 24px; font-size: .9rem; line-height: 1.8; }
-    .wedding-lock-card label { display: block; margin-bottom: 10px; font-size: .9rem; }
-    .wedding-lock-card input { display: block; width: 100%; border: 1px solid #cba6ac;
-      padding: 14px; font: inherit; font-size: 1rem; background: white; color: #493a35; }
-    .wedding-lock-card button { margin-top: 16px; width: 100%; padding: 13px 20px;
-      border: 1px solid #8b2031; background: #8b2031; color: white; cursor: pointer;
-      font: 600 1.25rem "Cormorant Garamond", serif; }
-    .wedding-lock-card button:hover { background: #6d1725; }
-    #wedding-lock-error { min-height: 1.5em; margin: 12px 0 0;
-      color: #8b2031; font-size: .85rem; }
+
+/* =========================================
+   01. GLOBÁLNÍ PROMĚNNÉ
+========================================= */
+
+:root {
+
+  /* Barevná paleta */
+
+  --bg: #f7f3ee;
+  --card-bg: #ffffff;
+  --text: #695a51;
+  --muted: #8e8076;
+  --burgundy: #8b2031;
+  --burgundy-hover: #6d1725;
+  --gold-border: rgba(140, 32, 49, 0.25);
+
+  /* Rodiny písem */
+
+  --font-heading: "Cormorant Garamond", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-body: "Libre Baskerville", Georgia, serif;
+
+  /* Velikosti textů – počítač */
+
+  --size-section-title: 2rem;
+  --size-script-title: 3rem;
+  --size-subheading: 1.8rem;
+  --size-small-heading: 1.55rem;
+  --size-body: 0.95rem;
+  --size-caption: 0.85rem;
+  --size-button: 0.9rem;
+
+  /* Řádkování */
+
+  --line-height-body: 1.9;
+  --line-height-caption: 1.6;
+  --line-height-heading: 1.3;
+}
+
+/* Velikosti textů – mobil */
+
+@media (max-width: 768px) {
+  :root {
+    --size-section-title: 1.7rem;
+    --size-script-title: 2.5rem;
+    --size-subheading: 1.5rem;
+    --size-small-heading: 1.25rem;
+    --size-body: 0.9rem;
+    --size-caption: 0.8rem;
+    --size-button: 0.85rem;
+  }
+}
+
+/* =========================================
+   02. ZÁKLADNÍ STYLY
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+/* =========================================
+   03. SPOLEČNÉ PRVKY A TYPOGRAFIE
+========================================= */
+
+/* Hlavní obsah webu */
+
+.content {
+  max-width: 1000px;
+  margin: 40px auto 80px;
+  padding: 0 30px;
+  text-align: center;
+}
+
+/* Jednotlivé kapitoly */
+
+.section-block {
+  padding: 40px 10px;
+  background: transparent;
+}
+
+/* Hlavní nadpisy kapitol */
+
+h2 {
+  margin: 0 0 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-family: var(--font-heading);
+  font-size: var(--size-section-title);
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+/* Běžné odstavce */
+
+p {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--line-height-body);
+  margin: 10px 0 20px;
+}
+
+/* Oddělovací čáry mezi kapitolami */
+
+.section-divider {
+  width: 85%;
+  max-width: 600px;
+  height: 1px;
+  margin: 30px auto;
+  border: none;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(139,32,49,0.35),
+    rgba(139,32,49,0.35),
+    transparent
+  );
+}
+
+/* =========================================
+   SPOLEČNÉ PRVKY – MOBILNÍ VERZE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .content {
+    padding: 0 18px;
+  }
+
+  .section-block {
+    padding: 30px 5px;
+  }
+
+  h2 {
+    letter-spacing: 0.12em;
+  }
+
+}
+
+  
+/* =========================================
+   04. ZAMYKACÍ OBRAZOVKA
+========================================= */
+
+/* Vizuální brána – nikoli bezpečnostní ochrana */
+
+body:not(.wedding-unlocked) {
+  overflow: hidden;
+}
+
+body:not(.wedding-unlocked) #page,
+body:not(.wedding-unlocked) #intro {
+  display: none;
+}
+
+/* Pozadí zamykací obrazovky */
+
+#wedding-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+
+  background-image:
+    linear-gradient(
+      rgba(247,243,238,.92),
+      rgba(247,243,238,.92)
+    ),
+    url("kyticka.jpg");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Skrytí obrazovky po zadání hesla */
+
+body.wedding-unlocked #wedding-lock {
+  display: none;
+}
+
+/* Přihlašovací karta */
+
+.wedding-lock-card {
+  width: min(100%, 460px);
+  text-align: center;
+  padding: 42px 28px;
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(139,32,49,.24);
+  box-shadow: 0 14px 45px rgba(70,35,40,.09);
+}
+
+/* Hlavní nadpis */
+
+.wedding-lock-card h1 {
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--burgundy);
+  margin-bottom: 14px;
+}
+
+/* Doprovodný text */
+
+.wedding-lock-card p {
+  margin: 0 0 24px;
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--line-height-body);
+}
+
+/* Popisek hesla */
+
+.wedding-lock-card label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+}
+
+/* Pole pro zadání hesla */
+
+.wedding-lock-card input {
+  display: block;
+  width: 100%;
+  border: 1px solid #cba6ac;
+  padding: 14px;
+  font: inherit;
+  font-size: 1rem;
+  background: white;
+  color: #493a35;
+}
+
+/* Tlačítko pro odemknutí */
+
+.wedding-lock-card button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 13px 20px;
+  border: 1px solid var(--burgundy);
+  background: var(--burgundy);
+  color: white;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: var(--size-button);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.wedding-lock-card button:hover {
+  background: var(--burgundy-hover);
+}
+
+/* Chybová hláška */
+
+#wedding-lock-error {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  color: var(--burgundy);
+  font-family: var(--font-body);
+  font-size: var(--size-caption);
+  line-height: var(--line-height-caption);
+}
+
+
+/* =========================================
+   05. ÚVODNÍ ANIMACE A MONOGRAM
+========================================= */
+
+/* Úvodní obrazovka */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+  animation: none;
+}
+
+body.wedding-unlocked #intro {
+  animation: introFade 4.5s ease forwards;
+}
+
+/* Statické květiny v rozích */
+
+.intro-flowers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+
+.intro-flower-top,
+.intro-flower-bottom {
+  position: absolute;
+  width: clamp(180px, 28vw, 450px);
+  height: auto;
+  display: block;
+}
+
+/* Levý horní roh */
+
+.intro-flower-top {
+  top: 0;
+  left: 0;
+}
+
+/* Pravý dolní roh */
+
+.intro-flower-bottom {
+  bottom: 0;
+  right: 0;
+}
+
+/* Hlavní obsah úvodní obrazovky */
+
+#intro .intro-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  animation: introContentFade 4.5s ease forwards;
+}
+
+/* Monogram */
+
+.intro-monogram {
+  position: relative;
+  width: clamp(190px, 42vw, 350px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  animation: monogramZoom 4s ease-in-out forwards;
+}
+
+#intro .intro-monogram-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Jména nevěsty a ženicha */
+
+.intro-names {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  color: var(--burgundy);
+  line-height: 1.15;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.intro-amp {
+  font-size: 1em;
+  vertical-align: baseline;
+  margin: 0 0.05em;
+  opacity: 1;
+}
+
+/* Oddělovací čára se srdíčkem */
+
+.intro-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(290px, 65vw);
+  margin: 18px auto 10px;
+}
+
+.intro-divider > span:not(.intro-heart) {
+  flex: 1;
+  height: 1px;
+  background: var(--burgundy);
+  opacity: 0.7;
+}
+
+.intro-heart {
+  font-size: 2.2rem;
+  color: var(--burgundy);
+  line-height: 1;
+}
+
+/* Datum svatby */
+
+.intro-date {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  letter-spacing: 0.25em;
+  color: var(--burgundy);
+}
+
+/* =========================================
+   ANIMACE MONOGRAMU
+========================================= */
+
+@keyframes monogramZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  75% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Zobrazení a zmizení obsahu */
+
+@keyframes introContentFade {
+  0%, 12% {
+    opacity: 0;
+  }
+
+  30%, 78% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Zmizení úvodní obrazovky */
+
+@keyframes introFade {
+  0%, 82% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Zobrazení hlavního webu */
+
+#page {
+  opacity: 1;
+  animation: none;
+}
+
+/* =========================================
+   ÚVODNÍ ANIMACE – MOBILNÍ VERZE
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* Monogram */
+
+  #intro .intro-monogram {
+    width: min(42vw, 175px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 12px;
+  }
+
+  /* Květiny v rozích */
+
+  #intro .intro-flower-top,
+  #intro .intro-flower-bottom {
+    width: min(40vw, 190px);
+  }
+
+  /* Jména */
+
+  #intro .intro-names {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+  }
+
+  /* Datum */
+
+  #intro .intro-date {
+    font-size: 1.25rem;
+    letter-spacing: 0.15em;
+  }
+
+}
+
     
 /* Telefony s omezením animací */
 @media (prefers-reduced-motion: reduce) {
@@ -64,39 +568,11 @@
     animation: none;
     opacity: 1;
   }
-}
+}   
 
-
-    :root {
-      --bg: #f7f3ee;
-      --card-bg: #ffffff;
-      --text: #695a51;
-      --muted: #8e8076;
-      --burgundy: #8b2031;
-      --burgundy-hover: #6d1725;
-      --gold-border: rgba(140, 32, 49, 0.25);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Libre Baskerville", Georgia, serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-
-    /* --- HLAVNÍ SEKCE (HERO) --- */
+    /* =========================================
+   06. HLAVNÍ STRÁNKA A SVATEBNÍ ODPOČET
+    ========================================= */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -243,10 +719,6 @@
 
 @media (max-width: 768px) {
 
-  .countdown {
-    margin: 10px auto 18px;
-  }
-
   .countdown-divider,
   .countdown-bottom-line {
     max-width: 220px;
@@ -268,11 +740,6 @@
     font-size: clamp(0.65rem, 2.5vw, 0.8rem);
   }
 
-  .countdown .countdown-intro,
-  .countdown .countdown-outro {
-    font-size: 0.85rem;
-  }
-
   .countdown .countdown-finished {
     font-size: 1.6rem;
   }
@@ -288,19 +755,6 @@
     .when-where strong {
       color: var(--burgundy);
       font-size: 1.15rem;
-    }
-
-    /* --- OBSAHOVÁ SEKCE --- */
-    .content {
-      max-width: 1000px;
-      margin: 40px auto 80px;
-      padding: 0 30px;
-      text-align: center;
-    }
-
-    .section-block {
-      padding: 40px 10px;
-      background: transparent;
     }
 
     /* Animace sekcí */
@@ -330,7 +784,122 @@
     transform 1.2s ease;
 }
 
-   
+
+/* =========================================
+   07. SVATEBNÍ NAVIGACE
+========================================= */
+
+/* Hlavní navigační lišta */
+
+.wedding-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(247,243,238,0.97);
+  border-top: 1px solid #dfc6bf;
+  border-bottom: 1px solid #dfc6bf;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+/* Odkazy na počítači */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 17px 20px;
+}
+
+.nav-links a {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--burgundy);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #bd7580;
+}
+
+/* Mobilní lišta skrytá na počítači */
+
+.nav-mobile-bar {
+  display: none;
+}
+
+/* Odsazení nadpisů při přechodu na kapitolu */
+
+.section-block[id] {
+  scroll-margin-top: 95px;
+}
+
+/* =========================================
+   NAVIGACE – MOBILNÍ VERZE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .nav-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    color: var(--burgundy);
+  }
+
+  .nav-toggle {
+    background: transparent;
+    border: none;
+    color: var(--burgundy);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 20px 20px;
+    border-top: 1px solid #dfc6bf;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    text-align: center;
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(139,32,49,0.1);
+    font-size: 1.35rem;
+  }
+
+  .section-block[id] {
+    scroll-margin-top: 75px;
+  }
+}
+
+
 .venue-image {
   width: 100%;
   max-width: 760px;
@@ -641,38 +1210,6 @@ transform: scale(1);
     margin-bottom:12px;
 }
 
-/* Tenká decentní dělicí linka pod sekcí */
-    .section-divider {
-  width: 85%;
-  max-width: 600px;
-  height: 1px;
-  margin: 30px auto;
-  border: none;
-
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(139,32,49,0.35),
-    rgba(139,32,49,0.35),
-    transparent
-  );
-}
-  
-    h2 {
-      margin: 0 0 18px;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      font-size: 2rem;
-      color: var(--burgundy);
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 700;
-    }
-
-    p {
-      line-height: 2;
-      margin: 10px 0 20px;
-    }
-
     .welcome-text {
       font-size: clamp(1.08rem, 1.4vw, 1.2rem);
       font-style: italic;
@@ -694,116 +1231,6 @@ transform: scale(1);
       border-bottom-color: var(--burgundy);
       transform: translateY(-1px);
     }
-
-/* ===========================
-   SVATEBNÍ NAVIGACE
-=========================== */
-
-html {
-  scroll-behavior: smooth;
-}
-
-.wedding-nav {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  width: 100%;
-  background: rgba(247,243,238,0.97);
-  border-top: 1px solid #dfc6bf;
-  border-bottom: 1px solid #dfc6bf;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.04);
-}
-
-/* Odkazy na počítači */
-.nav-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 17px 20px;
-}
-
-.nav-links a {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.15rem;
-  color: #8b2031;
-  text-decoration: none;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-
-.nav-links a:hover {
-  color: #bd7580;
-}
-
-/* Mobilní lišta skrytá na PC */
-.nav-mobile-bar {
-  display: none;
-}
-
-/* Aby nadpis nezakryla navigace */
-.section-block[id] {
-  scroll-margin-top: 95px;
-}
-
-/* MOBILNÍ NAVIGACE */
-@media (max-width: 900px) {
-
-  .nav-mobile-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 20px;
-  }
-
-  .nav-logo {
-    font-family: "Great Vibes", cursive;
-    font-size: 1.8rem;
-    color: #8b2031;
-  }
-
-  .nav-toggle {
-    background: transparent;
-    border: none;
-    color: #8b2031;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 10px 20px 20px;
-    border-top: 1px solid #dfc6bf;
-    max-height: 70vh;
-    overflow-y: auto;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links a {
-    text-align: center;
-    padding: 12px 8px;
-    border-bottom: 1px solid rgba(139,32,49,0.1);
-    font-size: 1.35rem;
-  }
-
-  .section-block[id] {
-    scroll-margin-top: 75px;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -996,19 +1423,6 @@ html {
     margin-top: 25px;
   }
 
-  .content {
-    padding: 0 18px;
-  }
-
-  .section-block {
-    padding: 30px 5px;
-  }
-
-  h2 {
-    font-size: 1.7rem;
-    letter-spacing: 0.12em;
-  }
-
   .transport-card h3 {
     font-size: 1.8rem;
   }
@@ -1017,288 +1431,6 @@ html {
     max-width: 100%;
     height: auto;
   }
-}
-
-
-/* ==================================
-   SVATEBNÍ ÚVODNÍ ANIMACE
-================================== */
-
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #f7f3ee;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 20px;
-  animation: none;
-}
-body.wedding-unlocked #intro {
-  animation: introFade 4.5s ease forwards;
-}
-
-
-/* Květiny v rozích – PC */
-
-.intro-flowers {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-
-  animation: none;
-  transform: none;
-  opacity: 1;
-}
-
-/* Levý horní roh */
-
-.intro-flower-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-
-  width: clamp(180px, 28vw, 450px);
-  height: auto;
-
-  display: block;
-}
-
-/* Pravý dolní roh */
-
-.intro-flower-bottom {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-
-  width: clamp(180px, 28vw, 450px);
-  height: auto;
-
-  display: block;
-}
-
-
-
-
-/* Hlavní obsah */
-
-.intro-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  width: 100%;
-  animation: introContentFade 4.5s ease forwards;
-}
-
-/* Monogram */
-
-.intro-monogram {
-  position: relative;
-  width: clamp(190px, 42vw, 350px);
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
-  animation: monogramZoom 4s ease-in-out forwards;
-}
-
-/* Jemný zlatý kruh */
-
-.intro-circle {
-  position: absolute;
-  inset: 5%;
-  border: 1.5px solid #b78b50;
-  border-radius: 50%;
-  opacity: 0.9;
-}
-
-/* Původní monogram v bordó */
-
-.intro-logo {
-  position: relative;
-  width: 80%;
-  height: 80%;
-  background: #8b2031;
-
-  -webkit-mask:
-    url("monogram_transparent.png")
-    center / contain no-repeat;
-
-  mask:
-    url("monogram_transparent.png")
-    center / contain no-repeat;
-}
-
-/* Ozdobné větvičky kolem kruhu */
-
-.intro-branch {
-  position: absolute;
-  color: #8b2031;
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  opacity: 0.75;
-  line-height: 1;
-}
-
-.intro-branch-left {
-  left: 0;
-  bottom: 10%;
-  transform: rotate(-35deg);
-}
-
-.intro-branch-right {
-  right: 0;
-  top: 10%;
-  transform: rotate(145deg);
-}
-
-/* Jména */
-
-.intro-names {
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
-  color: #8b2031;
-  line-height: 1.15;
-  white-space: nowrap;
-  max-width: 100%;
-}
-
-.intro-amp {
-  font-size: 1em;
-  vertical-align: baseline;
-  margin: 0 0.05em;
-  opacity: 1;
-}
-
-/* Linky se srdíčkem */
-
-.intro-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  width: min(290px, 65vw);
-  margin: 18px auto 10px;
-}
-
-.intro-divider > span:not(.intro-heart) {
-  flex: 1;
-  height: 1px;
-  background: #8b2031;
-  opacity: 0.7;
-}
-
-.intro-heart {
-  font-size: 2.2rem;
-  color: #8b2031;
-  line-height: 1;
-}
-
-/* Datum */
-
-.intro-date {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(1.4rem, 3.5vw, 2rem);
-  letter-spacing: 0.25em;
-  color: #8b2031;
-}
-
-/* ==================================
-   ANIMACE
-================================== */
-
-@keyframes monogramZoom {
-  0% {
-    opacity: 0;
-    transform: scale(0.7);
-  }
-
-  25% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  75% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
-@keyframes introContentFade {
-  0%, 12% {
-    opacity: 0;
-  }
-
-  30%, 78% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes introFade {
-  0%, 82% {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-/* Zobrazení hlavního webu */
-
-#page {
-  opacity: 1;
- animation: none; 
-}
-
-@keyframes showPage {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Mobilní úprava */
-
-@media (max-width: 600px) {
-  .intro-monogram {
-    width: min(58vw, 260px);
-  }
-
-  .intro-names {
-    font-size: clamp(1.9rem, 7vw, 2.8rem);
-  }
-
-}
-
-/* Monogram nad květinami */
-#intro .intro-content {
-  position: relative;
-  z-index: 2;
-}
-
-#intro .intro-monogram-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 
@@ -1317,55 +1449,6 @@ body.wedding-unlocked #intro {
   }
 }
 
-/* =====================================
-   MOBILNÍ ÚPRAVA SVATEBNÍ ANIMACE
-===================================== */
-
-@media (max-width: 600px) {
-
-  /* Monogram M & P */
-  #intro .intro-monogram {
-    width: min(42vw, 175px);
-    height: auto;
-    aspect-ratio: 1 / 1;
-    margin-bottom: 12px;
-  }
-
-  #intro .intro-monogram-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-
-/* Mobil – květiny v rozích */
-
-#intro .intro-flower-top {
-  width: min(40vw, 190px);
-  top: 0;
-  left: 0;
-}
-
-#intro .intro-flower-bottom {
-  width: min(40vw, 190px);
-  bottom: 0;
-  right: 0;
-}
-
-
-
-  /* Jména */
-  #intro .intro-names {
-    font-size: clamp(1.8rem, 7vw, 2.4rem);
-  }
-
-  /* Datum */
-  #intro .intro-date {
-    font-size: 1.25rem;
-    letter-spacing: 0.15em;
-  }
-
-}
 
 /* ==================================
    JEMNĚJŠÍ A MENŠÍ HARMONOGRAM
@@ -2925,7 +3008,20 @@ body.wedding-unlocked #intro {
   }
 
 }
+#wedding-lock-password::-ms-reveal {
+  display: none;
+}
 
+#wedding-lock-toggle {
+  width: auto;
+  min-height: 44px;
+  margin-top: 0;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--burgundy);
+  text-decoration: underline;
+}
 
   </style>
 </head>
@@ -2946,6 +3042,14 @@ body.wedding-unlocked #intro {
         required
         autocomplete="off"
       >
+      <button
+  type="button"
+  id="wedding-lock-toggle"
+  aria-controls="wedding-lock-password"
+  hidden
+>
+  Zobrazit heslo
+</button>
       <button type="submit">Vstoupit na web ♡</button>
       <p id="wedding-lock-error" aria-live="polite"></p>
     </form>
@@ -3093,7 +3197,7 @@ body.wedding-unlocked #intro {
           Moc se těšíme, až s vámi všemi oslavíme náš velký den!
         </p>
         <p class="welcome-text">
-          S láskou Míša a Peters
+          S láskou Michaela a Petr
         </p>
       </div>
       
@@ -3303,7 +3407,7 @@ body.wedding-unlocked #intro {
 
       <div>
         <h4>Kde složit hlavu?</h4>
-        <p>Na místě bude k dispozici ubytování pro celou kapacitu hostů. Prosíme o co nejdřívější kontakt v rámci Dotazníku umístěném na konci stránky, zda budete chtít využít ubytování na místě akce. Je nutné vás rozdělit do volných pokojů dle jejich kapacity.</p>
+        <p>Ubytování přímo v areálu bude k dispozici pro všechny svatební hosty. Pokud máte o ubytování zájem, dejte nám prosím co nejdříve vědět prostřednictvím svatebního dotazníku v sekci potvrzení účasti, abychom vás mohli rozdělit do jednotlivých pokojů podle jejich kapacity.</p>
       </div>
     </div>
 
@@ -3312,23 +3416,48 @@ body.wedding-unlocked #intro {
 
       <div>
         <h4>Chcete dorazit už v pátek?</h4>
-        <p>Ubytovaní na místě je možné i den před svatbou. Nevěsta i ženich budou již na místě přítomny. Pokud si s námi chcete udělat hezký večer a posedět, nechcete následující den spěchat či rádi pomůžete nervozní nevěstě s přípravou místa jste srdečně zváni.</p>
+        <p>Ubytování na místě je možné i den před svatbou. Nevěsta i ženich budou již na místě přítomni. Pokud si s námi chcete udělat hezký večer a posedět, nechcete následující den spěchat či rádi pomůžete nervózní nevěstě s přípravou místa, jste srdečně zváni.</p>
       </div>
     </div>
 
     <div class="stay-item">
-      <i data-lucide="wallet"></i>
+  <i data-lucide="wallet"></i>
 
-      <div>
-        <h4>Cena ubytování</h4>
+  <div>
+    <h4>Cena ubytování</h4>
 
-        <p>Ubytování je hrazeno pouze nejbližší rodině!</p>
+    <p>Ubytování hradíme pouze nejbližší rodině!</p>
 
-        <p class="stay-price">
-          Cena za osobu: 790 Kč na noc se snídaní
-        </p>
-      </div>
-    </div>
+    <p class="stay-price">
+      Cena za osobu: 790 Kč na noc se snídaní
+    </p>
+  </div>
+</div>
+
+<div class="stay-item">
+  <i data-lucide="calendar-clock"></i>
+
+  <div>
+    <h4>Když se plány změní</h4>
+
+    <p>
+      Pokud nakonec nebudete potřebovat rezervované
+      ubytování, dejte nám prosím vědět nejpozději do
+      <strong>soboty 29. května 2027</strong>,
+      tedy týden před svatbou.
+    </p>
+
+    <p>
+      Po tomto termínu je již nutné rezervované
+      ubytování uhradit, i když ho nakonec nevyužijete.
+    </p>
+
+    <p>
+      Děkujeme, že nám dáte vědět včas. ♡
+    </p>
+  </div>
+</div>
+
 
   </div>
 
@@ -3422,9 +3551,9 @@ body.wedding-unlocked #intro {
 
         <div class="travel-line"></div>
 
-        <p>Doprava na svatbu je vlastní. <br> Do Černous se dostanete i pohodlně přímým vlakem z Liberce. Na vlakovém nádraží v Černousech vás po předchozí domluvě může někdo vyzvednou.<br> Pokud se z nějakého důvodu nemůžete dopravit po vlastní ose, dejte nám vědět v Dotazníku na konci stránky a zajistíme spolujízdu s někým z našich hostů.</p>
+        <p>Doprava na svatbu je individuální. <br> Do Černous se pohodlně dostanete i přímým vlakem z Liberce. Na vlakovém nádraží v Černousech vás po předchozí domluvě může někdo vyzvednout.<br> Pokud se z nějakého důvodu nemůžete dopravit po vlastní ose, dejte nám vědět ve svatebním dotazníku na konci stránky a zajistíme spolujízdu s některým z našich hostů.</p>
 
-        <p>Z důvodu možného ubytování přímo na místě svatby není aktuálně zařízená jakákoliv doprava z místa akce.</p>
+        <p>Vzhledem k možnosti ubytování přímo v areálu není po skončení svatby zajištěna organizovaná doprava.</p>
 
       </div>
 
@@ -3440,7 +3569,7 @@ body.wedding-unlocked #intro {
 
         <div class="travel-line"></div>
 
-        <p>Z důvodů plánu konání obřadu venku, nebude využito pro parkování hlavní parkoviště areálu. Můžete však využít parkování na druhém parkovišti v okolí sýpek. Od hlavního parkoviště budete navedeni pomocí šipek.</p>
+        <p>Vzhledem k plánovanému venkovnímu obřadu nebude hlavní parkoviště areálu k dispozici. K parkování však můžete využít druhé parkoviště v okolí sýpek. Od hlavního parkoviště vás k němu navedou směrové šipky.</p>
 
       </div>
 
@@ -3639,11 +3768,11 @@ body.wedding-unlocked #intro {
   </p>
 
   <!-- TLAČÍTKO PRO BUDOUCÍ APLIKACI -->
-  <button class="rsvp-button" type="button" disabled>
-    <i data-lucide="mail-check"></i>
-    Vyplnit svatební dotazník
-    <i data-lucide="arrow-right"></i>
-  </button>
+  <a class="rsvp-button" href="https://wedding-planner-rsvp.vinkmi.workers.dev/">
+  <i data-lucide="mail-check"></i>
+  Vyplnit svatební dotazník
+  <i data-lucide="arrow-right"></i>
+</a>
 
   <p class="rsvp-button-note">
     Zabere vám to jen pár minut.
@@ -3953,7 +4082,7 @@ body.wedding-unlocked #intro {
     </details>
 
     <details class="faq-item">
-      <summary>Je svatba venku nebo uvnitř?</summary>
+      <summary>Je svatba venku, nebo uvnitř?</summary>
       <div class="faq-answer">
         <p>Obřad i hostina jsou aktuálně plánovány venku.
         Pro případ nepříznivého počasí máme připravenou
@@ -4097,6 +4226,16 @@ body.wedding-unlocked #intro {
       const form = document.getElementById('wedding-lock-form');
       const password = document.getElementById('wedding-lock-password');
       const error = document.getElementById('wedding-lock-error');
+const togglePassword = document.getElementById('wedding-lock-toggle');
+
+togglePassword.addEventListener('click', function () {
+  const showPassword = password.type === 'password';
+
+  password.type = showPassword ? 'text' : 'password';
+  togglePassword.textContent = showPassword ? 'Skrýt heslo' : 'Zobrazit heslo';
+});
+
+togglePassword.hidden = false;    
       function unlock() {
         document.body.classList.add('wedding-unlocked');
         window.dispatchEvent(new Event('wedding-unlocked'));
@@ -4278,6 +4417,7 @@ document.querySelectorAll(
       closeMenu();
     }
   });
+
 </script>
 
 </body>
